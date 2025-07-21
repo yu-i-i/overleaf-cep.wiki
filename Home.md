@@ -1,0 +1,32 @@
+
+This is the home of Overleaf Extended Community Edition.
+
+## Setup
+
+The [Overleaf Toolkit](https://github.com/overleaf/toolkit) is the recommended way to deploy and manage Overleaf Extended Community Edition. We encourage new Overleaf users to get started with the Toolkit [Quick Start Guide](https://github.com/overleaf/toolkit/blob/master/doc/quick-start-guide.md).
+
+The [legacy instructions](https://github.com/overleaf/overleaf/wiki/Quick-Start-Guide) remain in place for existing `docker-compose` based deployments.
+
+General information on setting up and managing Overleaf, as well as upstream release notes, can be found on
+the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
+
+## Extended CE Release Notes
+
+### `v5.5.0-ext-v3`:
+
+- Based on upstream codebase v5.5.0
+
+### `v5.4.1-ext-v3`:
+
+- Based on upstream codebase v5.4.1
+- Sandboxed compiles: Made the `TEX_LIVE_DOCKER_IMAGE` environment variable optional
+- Template Gallery: Fixed bugs
+- Template Gallery: improved visual presentation of modals and enhanced keyboard interactions
+- Template Gallery **breaking change**: Replaced the free-text license field with a dropdown (select box)
+
+### `v5.4.0-ext-v2`:
+
+- Added "From External URL" feature
+- Introduced Template Gallery
+- Improved keyboard input experience in the Symbol Palette
+- Fixed compilation error when using the `minted` package
