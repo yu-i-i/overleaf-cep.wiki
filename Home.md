@@ -12,19 +12,25 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
-### `v5.5.0-ext-v3`:
+### `v5.5.2-ext-v3.1`
 
-- Based on upstream codebase v5.5.0
+- Based on upstream release v5.5.2
+- Added `OVERLEAF_OIDC_ALLOWED_EMAIL_DOMAINS` variable to restrict JIT account creation for users 
+  authenticating via OIDC, based on their email domains
 
-### `v5.4.1-ext-v3`:
+### `v5.5.0-ext-v3`
 
-- Based on upstream codebase v5.4.1
+- Based on upstream release v5.5.0
+
+### `v5.4.1-ext-v3`
+
+- Based on upstream release v5.4.1
 - Sandboxed compiles: Made the `TEX_LIVE_DOCKER_IMAGE` environment variable optional
 - Template Gallery: Fixed bugs
 - Template Gallery: improved visual presentation of modals and enhanced keyboard interactions
 - Template Gallery **breaking change**: Replaced the free-text license field with a dropdown (select box)
 
-### `v5.4.0-ext-v2`:
+### `v5.4.0-ext-v2`
 
 - Added "From External URL" feature
 - Introduced Template Gallery
