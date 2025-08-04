@@ -12,6 +12,10 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v5.5.4-ext-v3.1`
+
+- Based on upstream release v5.5.4
+
 ### `v5.5.2-ext-v3.1`
 
 - Based on upstream release v5.5.2
