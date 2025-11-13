@@ -12,6 +12,13 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v5.5.6-ext-v3.2`
+
+- Based on upstream release v5.5.6
+- Fixed an issue where Sandboxed Compiles stopped working due to excessively strict seccomp restrictions
+- Introduced the `MAX_UPLOAD_SIZE` variable to control the maximum allowed size for uploaded projects and files
+- **Security fix**: Files attached from an external URL are now fetched through a proxy. For details, see [Security Note](https://github.com/yu-i-i/overleaf-cep/wiki/Extended-CE:-From-External-URL#security-note)
+
 ### `v5.5.4-ext-v3.1`
 
 - Based on upstream release v5.5.4
