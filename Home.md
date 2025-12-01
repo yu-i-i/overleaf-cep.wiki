@@ -12,14 +12,23 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v6.0.1-ext-v3.3`
+- Based on upstream release v6.0.1
+
+### `v6.0.0-ext-v3.3`
+- **Security fix**: external URLs are now normalized and sanitized.
+
 ### `v6.0.0-ext-v3.2`
 
 - Based on upstream release v6.0.0
 
->⚠️  **You must upgrade to v5.5.6-ext-v3.2 before attempting to upgrade to v6.0.0-ext-v3.2. Please read the [upstream documentation](https://docs.overleaf.com/on-premises/release-notes/release-notes-6.x.x) carefully and follow the instructions.**
+>⚠️  **You must upgrade to v5.5.6-ext-vX.Y before attempting to upgrade to v6.0.0-ext-vX.Y. Please read the [upstream documentation](https://docs.overleaf.com/on-premises/release-notes/release-notes-6.x.x) carefully and follow the instructions.**
 
 
->⚠️  **New Extended CE versions based on upstream 5.x.x will no longer be produced, except for security fixes for a limited period. If you want to keep receiving feature updates, upgrade to v6.0.0-ext-v3.2.**
+>⚠️  **New Extended CE versions based on upstream 5.X.Y will no longer be produced, except for security fixes for a limited period. If you want to keep receiving feature updates, upgrade to v6.0.0-ext-vX.Y.**
+
+### `v5.5.6-ext-v3.3`
+- **Security fix**: external URLs are now normalized and sanitized. The image should be updated using `5.5.6-ext-3.3` hotfix.
 
 ### `v5.5.6-ext-v3.2`
 
