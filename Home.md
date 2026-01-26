@@ -12,6 +12,9 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v6.0.1-ext-v3.4`
+- Introduced advanced tools for administrators to manage users and projects.
+
 ### `v6.0.1-ext-v3.3`
 - Based on upstream release v6.0.1
 
