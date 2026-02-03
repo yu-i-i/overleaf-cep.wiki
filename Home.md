@@ -12,14 +12,23 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v6.1.1-ext-v3.5`
+- Based on upstream release v6.1.1
+- New design of the Overleaf editor (supports light and dark themes)
+- Introduced `TEX_LIVE_DOCKER_IMAGE_ROOT` environment variable to simplify changing TeX Live Docker images.
+For details, see [Sandboxed Compiles](https://github.com/yu-i-i/overleaf-cep/wiki/Extended-CE:-Sandboxed-Compiles)
+- Introduced `OVERLEAF_EMAIL_SMTP_PASS_FILE` envirionment variable
+- Fixed several bugs in tools for administrators to manage users and projects
+- Fixed support for Sandboxed compiles on arm64 architecture
+
 ### `v6.0.1-ext-v3.4`
-- Introduced advanced tools for administrators to manage users and projects.
+- Introduced advanced tools for administrators to manage users and projects
 
 ### `v6.0.1-ext-v3.3`
 - Based on upstream release v6.0.1
 
 ### `v6.0.0-ext-v3.3`
-- **Security fix**: external URLs are now normalized and sanitized.
+- **Security fix**: external URLs are now normalized and sanitized
 
 ### `v6.0.0-ext-v3.2`
 
