@@ -89,79 +89,16 @@ If an existing installation already stores full image names in MongoDB and `TEX_
 
 Migration can be performed with:
 ```bash
-# Dry run (default): no real changes are applied
-docker exec -i mongo mongosh --quiet < migrate-texlive-image-names.js
-
-# Apply real changes
-docker exec -i -e DRY_RUN=false mongo mongosh --quiet < migrate-texlive-image-names.js
+./overleaf-toolkit/bin/run-script modules/server-ce-scripts/scripts/strip-image-repo-prefix.mjs
 ```
-By default, the script runs in dry-run mode.
-Actual changes are applied only when `DRY_RUN=false` is explicitly set.
+The script runs in dry-run mode by default and prints the changes that would be applied. Add the `--no-dry-run` option to perform the actual changes.
 
-The `migrate-texlive-image-names.js` script can be as follows:
-```javascript
-(() => {
-  var dryRun = true
-
-  try {
-    if (typeof process !== 'undefined' && process.env.DRY_RUN !== undefined) {
-      dryRun = process.env.DRY_RUN === 'false' ? false : true
-    }
-  } catch (e) {
-    dryRun = true
-  }
-
-  const dbx = db.getSiblingDB('sharelatex')
-
-  function stripPath(name) {
-    if (!name || typeof name !== 'string') return ''
-    const parts = name.split('/')
-    return parts[parts.length - 1]
-  }
-
-  const collections = ['projects', 'templates']
-
-  for (const collName of collections) {
-    const coll = dbx.getCollection(collName)
-    const cursor = coll.find({ imageName: { $regex: '/' } })
-
-    print('\nProcessing collection: ' + collName)
-
-    let count = 0
-    cursor.forEach(doc => {
-      const oldName = doc.imageName || ''
-      const newName = stripPath(oldName)
-
-      if (oldName && newName && oldName !== newName) {
-        count++
-        if (dryRun) {
-          print('_id: ' + doc._id + ', old: ' + oldName + ', new: ' + newName)
-        } else {
-          coll.updateOne(
-            { _id: doc._id },
-            { $set: { imageName: newName } }
-          )
-        }
-      }
-    })
-
-    print(
-      'Total entries ' +
-        (dryRun ? 'to be changed' : 'changed') +
-        ' in ' +
-        collName +
-        ': ' +
-        count
-    )
-  }
-
-  print(
-    dryRun
-      ? '\nDry-run complete. No changes made. Set DRY_RUN=false to apply updates.'
-      : '\nUpdate complete.'
-  )
-})()
+If an administrator later decides to return to the variant with full image paths and removes `TEX_LIVE_DOCKER_IMAGE_ROOT`, the `imageName` fields in MongoDB records must again include the repository prefix.
+This can be done with:
+```bash
+./overleaf-toolkit/bin/run-script modules/server-ce-scripts/scripts/add-image-repo-prefix.mjs --prefix=texlive
 ```
+The `--prefix` option specifies the repository prefix to add (for example, `texlive`). The script runs in dry-run mode by default; add `--no-dry-run` to apply the changes.
 
 If **overleaf-toolkit** is used to pull and update TeX Live images (`SIBLING_CONTAINERS_PULL=true`), an additional change is required when `TEX_LIVE_DOCKER_IMAGE_ROOT` is set.
 The file `overleaf-toolkit/bin/up` must be updated as follows:
@@ -190,6 +127,20 @@ file during compilation. This is required for packages like `minted`. For this p
     - A list of extra flags for TeX compiler.
       Example: `-shell-escape -file-line-error`
 
+## Note on migration from Overleaf CE
+
+In projects created with Overleaf CE, the image name is not stored in MongoDB project records. When a user opens such a project in Overleaf CE+ for the first time, the `imageName`
+field is initialized with the default image. 
+
+If an administrator later decides to return to Overleaf CE, these records can optionally be removed. Open `mongosh` with:
+```bash
+./overleaf-toolkit/bin/mongo
+```
+Then remove the `imageName` field from all projects:
+
+```javascript
+db.projects.updateMany({}, { $unset: { imageName: "" } })
+```
 
 For additional details refer to
 [Server Pro: Sandboxed Compiles](https://github.com/overleaf/overleaf/wiki/Server-Pro:-sandboxed-compiles).

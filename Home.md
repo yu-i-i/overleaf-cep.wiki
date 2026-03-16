@@ -12,6 +12,19 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v6.1.2-ext-v4.0`
+- Based on upstream release v6.1.2
+- Introduced Git integration
+- Added environment variable `OVERLEAF_HISTORY_RESTORE` to enable restoring a project or file from a history snapshot,
+ see [Environment Variables](https://github.com/yu-i-i/overleaf-cep/wiki/Extended-CE:-Environment-Variables)
+- Administrator tools: significantly improved page rendering performance when handling large numbers of users or projects; added pagination to user and project lists
+- Template gallery: **security fix** — non-privileged user could manage a template not owned by that user
+- Template gallery: introduced template manager role (environment variable `OVERLEAF_TEMPLATES_USER_ID`)
+- Linked URL: **security fix** — prevents access to internal services via crafted links
+- Authentication: updated `passport-ldapauth` to 3.0.1
+- Sandboxed compiles: set `imageName` to default when undefined on the first project opening (for migration from CE)
+- Sandboxed compiles: - Sandboxed compiles: added scripts to add or remove the repository prefix in project `imageName`
+
 ### `v6.1.1-ext-v3.5`
 - Based on upstream release v6.1.1
 - New design of the Overleaf editor (supports light and dark themes)

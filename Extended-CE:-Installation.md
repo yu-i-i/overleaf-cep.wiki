@@ -9,12 +9,15 @@ services:
     sharelatex:
         image: sharelatex/sharelatex:ext-ce
 ```
-
-If you want to build a Docker image of the extended CE based on the upstream v6.1.0 release, first check out the tag corresponding to v6.1.0-ext-v3.5:
+If you use the `git-bridge` image, update the version number in `overleaf-toolkit/config/version` to match the upstream version, for example:
 ```
-git checkout v6.1.0-ext-v3.5
+6.1.2
+``` 
+If you want to build a Docker image of the extended CE based on the upstream `v6.1.0` release, first check out the tag corresponding to `v6.1.0-ext-v4.0`:
 ```
-After building this image, switch to the latest state of the repository, rewiev the `server-ce/hotfix` directory, and build the patched images sequentially: v6.1.1-ext-v3.5, ..., v6.n.m-ext-v3.5.
+git checkout v6.1.0-ext-v4.0
+```
+After building this image, switch to the the branch `ext-ce-v6.1`, rewiev the `server-ce/hotfix` directory, and build the patched images sequentially: v6.1.1-ext-v4.0, ..., v6.1.n-ext-v4.0.
 
 Notes for updating 5.5.x-ext images: 
 
@@ -23,6 +26,6 @@ Notes for updating 5.5.x-ext images:
 
 Alternatively, you can download a prebuilt image from Docker Hub:
 ```
-docker pull overleafcep/sharelatex:6.1.1-ext-v3.5
+docker pull overleafcep/sharelatex:6.1.2-ext-v4.0
 ```
 Make sure to update the image name in `overleaf-toolkit/config/docker-compose.override.yml` accordingly.

@@ -31,6 +31,8 @@ The Template Gallery feature is controlled using the following environment varia
 
 - `OVERLEAF_NON_ADMIN_CAN_PUBLISH_TEMPLATES`: Determines whether non-admin users can publish templates. Defaults to `false`.
 
+- `OVERLEAF_TEMPLATES_USER_ID`: ID of a non-admin user allowed to manage all templates (publish, remove, and edit).
+
 ## Publishing Templates
 
 For each template you want to upload:
@@ -43,7 +45,8 @@ For each template you want to upload:
    - The *Description* field supports Markdown formatting.
    - The *Author* field accepts Markdown-formatted links.
 
-After submission, template details can be edited, or the template can be deleted via the Template Gallery page. Users can manage their own templates; admins can manage any template.
+After submission, template details can be edited, or the template can be deleted via the Template Gallery page.
+Users can manage their own templates, while admins and the user with the ID defined by `OVERLEAF_TEMPLATES_USER_ID` can manage any template.
 
 <details>
 <summary><h4>Example</h4></summary>
