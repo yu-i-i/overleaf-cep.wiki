@@ -13,11 +13,11 @@ If you use the `git-bridge` image, update the version number in `overleaf-toolki
 ```
 6.1.2
 ``` 
-If you want to build a Docker image of the extended CE based on the upstream `v6.1.0` release, first check out the tag corresponding to `v6.1.0-ext-v4.0`:
+If you want to build a Docker image of the extended CE based on the upstream `v6.1.0` release, first check out the tag corresponding to `v6.1.0-ext-v4.1`:
 ```
-git checkout v6.1.0-ext-v4.0
+git checkout v6.1.0-ext-v4.1
 ```
-After building this image, switch to the the branch `ext-ce-v6.1`, rewiev the `server-ce/hotfix` directory, and build the patched images sequentially: v6.1.1-ext-v4.0, ..., v6.1.n-ext-v4.0.
+After building this image, switch to the the branch `ext-ce-v6.1`, rewiev the `server-ce/hotfix` directory, and build the patched images sequentially: v6.1.1-ext-v4.1, ..., v6.1.n-ext-v4.1.
 
 Notes for updating 5.5.x-ext images: 
 

@@ -12,6 +12,13 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Extended CE Release Notes
 
+### `v6.1.2-ext-v4.1`
+
+- Git Bridge: fixed wrong router for PAT validation endpoint
+- Git Bridge: use `GIT_*` environment variables to generate nginx configuration
+- Admin tools: introduced themed dashboard suppot
+- Introduced environment variable `OVERLEAF_THEMED_DASHBOARD` to enable experimental themed dashboards
+
 ### `v6.1.2-ext-v4.0`
 - Based on upstream release v6.1.2
 - Introduced Git integration
