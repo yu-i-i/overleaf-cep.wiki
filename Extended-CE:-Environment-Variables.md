@@ -13,8 +13,12 @@ the following variables has been added in Extended CE:
 - `OVERLEAF_HISTORY_RESTORE`
   * If set to `true`, users can restore projects or files from history snapshots. This functionality has existed in CE for a long time and works without visible issues, but it is still considered experimental.
     To enable restoring from history for projects created before this variable was set to `true`, run the following in `mongosh`:
-    ```
+    ```javascript
     db.projects.updateMany({}, { $set: { "overleaf.history.rangesSupportEnabled": true } });
     ```
-- `OVERLEAF_THEMED_DASHBOARD` 
-  * If set to `true`, experimental themed support for project list and admin tools dashboards is enabled.
+- ~~`OVERLEAF_THEMED_DASHBOARD`~~
+  * ~~If set to `true`, experimental themed support for project list and admin tools dashboards is enabled~~ (removed in `6.2.0-ext-v5.0`)
+- `ENABLE_EDITOR_TABS`
+  * If set to `true`, enables the experimental upstream editor tabs feature
+- `ENABLE_PANDOC_CONVERSIONS`
+  * If set to `true`, enables the experimental upstream Pandoc conversion features. See [Pandoc Conversions](Extended-CE:-Pandoc-Conversions) for details

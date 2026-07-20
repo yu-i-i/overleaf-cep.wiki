@@ -15,7 +15,7 @@ For example: `EXTERNAL_AUTH=ldap saml`
 When using the SAML authentication method, a user is redirected to the Identity Provider (IdP) authentication site.
 If the IdP successfully authenticates the user, the Overleaf users database is checked for a record containing a `samlIdentifiers` field structured as follows:
 
-```
+```bash
 samlIdentifiers: [
   {
     externalUserId: "...",
@@ -164,7 +164,7 @@ Below is an example of appropriate Service Provider metadata:
 <details>
 <summary><h5>ol-meta.xml</h5></summary>
 
-```
+```xml
 <?xml version="1.0"?>
 <EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
                   xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
@@ -212,7 +212,7 @@ and set as appropriate in your IdP configuration, or send the metadata file to t
 <details>
 <summary><h4>Sample variables.env file</h4></summary>
 
-```
+```bash
 OVERLEAF_APP_NAME="Our Overleaf Instance"
 
 ENABLED_LINKED_FILE_TYPES=project_file,project_output_file,url

@@ -134,7 +134,7 @@ The above example results in loading into the contacts of the current LDAP user 
 <details>
 <summary><h4>Sample variables.env file</h4></summary>
 
-```
+```bash
 OVERLEAF_APP_NAME="Our Overleaf Instance"
 
 ENABLED_LINKED_FILE_TYPES=project_file,project_output_file,url

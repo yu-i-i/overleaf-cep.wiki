@@ -102,7 +102,7 @@ The redirect URL for your OpenID Provider is `https://my-overleaf-instance.com/o
 <details>
 <summary><h4>Sample variables.env file</h4></summary>
 
-```
+```bash
 OVERLEAF_APP_NAME="Our Overleaf Instance"
 
 ENABLED_LINKED_FILE_TYPES=project_file,project_output_file,url

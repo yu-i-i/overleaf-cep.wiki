@@ -51,7 +51,7 @@ Users can manage their own templates, while admins and the user with the ID defi
 <details>
 <summary><h4>Example</h4></summary>
 
-```
+```bash
 #################
 #   TEMPLATES   #
 #################
