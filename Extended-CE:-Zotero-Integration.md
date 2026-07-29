@@ -6,12 +6,24 @@ For details, refer to the [Overleaf documentation](https://docs.overleaf.com/int
 Please note that the CE+ implementation still lacks what is called "advanced reference search" in the upstream implementation. Currently, it is only possible to bulk-import references to create a non-editable `.bib` file.
 Importing individual references into editable `.bib` files is not yet implemented.
 
-To enable Zotero integration in CE+, the site administrator must [register an OAuth application with Zotero](https://www.zotero.org/oauth/apps) to obtain a Client Key and Client Secret, and define the following environment variables:
+To enable Zotero integration in CE+, the site administrator must [register an OAuth application with Zotero](https://www.zotero.org/oauth/apps).
+
+During the application setup, configure the *Callback URL* as follows:
+
+```text
+https://your.overleaf.site/user/zotero/oauth/callback
+```
+
+Replace `https://your.overleaf.site` with the value of `OVERLEAF_SITE_URL`.
+
+After creating the OAuth application, configure the following environment variables:
 
 ```bash
 ZOTERO_CLIENT_KEY=xxxxxxxxxxxxxxxxxxxx
 ZOTERO_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxx
 ```
+
+The *Client Key* and *Client Secret* are provided when the OAuth application is registered.
 
 Additionally, `zotero` must be added to the `ENABLED_LINKED_FILE_TYPE` environment variable: 
 ```
