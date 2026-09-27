@@ -16,9 +16,9 @@ the following variables has been added in Extended CE:
     ```javascript
     db.projects.updateMany({}, { $set: { "overleaf.history.rangesSupportEnabled": true } });
     ```
-- ~~`OVERLEAF_THEMED_DASHBOARD`~~
-  * ~~If set to `true`, experimental themed support for project list and admin tools dashboards is enabled~~ (removed in `6.2.0-ext-v5.0`)
-- `ENABLE_EDITOR_TABS`
-  * If set to `true`, enables the experimental upstream editor tabs feature
 - `ENABLE_PANDOC_CONVERSIONS`
   * If set to `true`, enables the experimental upstream Pandoc conversion features. See [Pandoc Conversions](Extended-CE:-Pandoc-Conversions) for details
+- ~~`OVERLEAF_THEMED_DASHBOARD`~~
+  * ~~If set to `true`, experimental themed support for project list and admin tools dashboards is enabled~~ (removed in `6.2.0-ext-v5.0`)
+- ~~`ENABLE_EDITOR_TABS`~~
+  * ~~If set to `true`, enables the experimental upstream editor tabs feature~~ (removed in `6.3.0-ext-v5.1`, enabled by default)

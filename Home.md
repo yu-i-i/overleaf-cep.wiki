@@ -11,6 +11,15 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Overleaf CE+ Release Notes
 
+<h3><code>v6.3.0-ext-v5.1</code></h3>
+
+- Based on upstream release v6.3.0
+- Added [Python script runner](Extended-CE%3A-Python-Runner) module
+- Added the ability to count words in a selected text
+- Modals now follow the theme (dark or light)
+- Removed the `ENABLE_EDITOR_TABS` environment variable (the editor tabs feature is still experimental upstream, but works reliably and is now always enabled)
+- Various bug fixes
+
 <h3><code>v6.2.0-ext-v5.0</code></h3>
 
 - Based on upstream release v6.2.0
