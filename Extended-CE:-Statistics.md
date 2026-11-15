@@ -28,8 +28,3 @@ These are gathered automatically, and can be displayed for the time periods:
 Enable setting
 
     INSTANCE_STATS_ENABLED=true
-
-If using [Guest Users](Extended-CE%3A-Guest-Users), you can divide the user
-statistics by "Standard" and "Guest Users" with
-
-    INSTANCE_STATS_USER_SEGMENTATION_ENABLED=true

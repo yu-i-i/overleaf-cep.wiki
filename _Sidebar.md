@@ -13,5 +13,6 @@
 - [Pandoc Conversion](Extended-CE%3A-Pandoc-Conversion)
 - [Sign Up Page](Extended-CE%3A-Sign-Up-Page)
 - [Python Script Runner](Extended-CE%3A-Python-Runner)
+- [Instance Statistics](Extended-CE%3A-Statistics)
 - [Environment Variables](Extended-CE%3A-Environment-Variables)
 - [Useful Links](Extended-CE%3A-Useful-Links)
