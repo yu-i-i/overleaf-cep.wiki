@@ -6,6 +6,7 @@
 - [OIDC Authentication](Extended-CE%3A-OIDC-Authentication)
 - [Template Gallery](Extended-CE%3A-Template-Gallery)
 - [Git Integration](Extended-CE%3A-Git-Integration)
+- [Review Comments API](Extended-CE%3A-Comments-API)
 - [GitHub Synchronization](Extended-CE%3A-GitHub-Synchronization)
 - [Zotero Integration](Extended-CE%3A-Zotero-Integration)
 - [Reference Picker](Extended-CE%3A-Reference-Picker)
