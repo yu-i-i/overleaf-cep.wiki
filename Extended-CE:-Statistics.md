@@ -25,6 +25,8 @@ These are gathered automatically, and can be displayed for the time periods:
 
 ### Configuration
 
-Enable setting
+This module has the following default environment variables for its configuration:
 
-    INSTANCE_STATS_ENABLED=true
+    INSTANCE_STATS_ENABLED=true                    # Enable gathering and showing the statistics
+    INSTANCE_STATS_USER_SEGMENTATION_ENABLED=false # Split the statistics based in Guest/Standard users, see PR#176
+    INSTANCE_STATS_RETENTION_DAYS=365              # limit the maximum amount of days to show in the "All" tab to have a bounded query
