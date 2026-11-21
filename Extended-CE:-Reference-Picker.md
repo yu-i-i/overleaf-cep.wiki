@@ -1,29 +1,19 @@
 ## Reference Picker
 
-The Reference Picker tool allows you to search for and insert citation keys from the project's bib files.
+The Reference Picker tool allows users to search for and insert citation keys from the project's bibliography files.
 
-When you press `Ctrl-Space` inside a citation command such as `\cite{}`, `\citep{}`, or `\citet{}`, the Reference Picker
-dialog appears. In this dialog, you can search for references and select the ones whose citation keys should be inserted into the citation command.
+Pressing `Ctrl+Space` inside a citation command such as `\cite{}`, `\citep{}`, or `\citet{}` opens the Reference Picker dialog.
+Users can search for references and select the ones whose citation keys should be inserted into the citation command.
 
 <div align="center">
-  <img src="images/Reference-Picker-Insert.png"
+  <img src="images/Reference-Picker.png"
        width="600"
   >
   <br>
-  <em>Insert mode</em>
+  <em>Reference Picker</em>
 </div>
 <br>
 
-
-In addition to Insert mode, the Reference Picker provides Replace mode. It is activated when one or more citation keys inside a citation command are highlighted in the editor.
-In this mode, the highlighted citation keys are replaced with the citation keys chosen in the Reference Picker. Citation keys that are not highlighted remain unchanged.
-
-It is not necessary to highlight the entire citation key. If only part of a key is highlighted in the editor, the Reference Picker automatically detects the corresponding key.
-
-<div align="center">
-  <img src="images/Reference-Picker-Replace.png"
-       width="600"
-  >
-  <br>
-  <em>Replace mode</em>
-</div>
+Selected references appear as draggable badges in the citation bar. Users can rearrange their order by dragging and dropping the badges,
+remove individual references, or drag entries directly from the search results into the citation bar.
+The order of the badges determines the order of citation keys in the command.
