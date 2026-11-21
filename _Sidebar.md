@@ -7,7 +7,7 @@
 - [Template Gallery](Extended-CE%3A-Template-Gallery)
 - [Git Integration](Extended-CE%3A-Git-Integration)
 - [Review Comments API](Extended-CE%3A-Comments-API)
-- [GitHub Synchronization](Extended-CE%3A-GitHub-Synchronization)
+- [Git Synchronization](Extended-CE%3A-Git-Synchronization)
 - [Zotero Integration](Extended-CE%3A-Zotero-Integration)
 - [Reference Picker](Extended-CE%3A-Reference-Picker)
 - [From External URL Feature](Extended-CE%3A-From-External-URL)
