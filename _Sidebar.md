@@ -15,5 +15,6 @@
 - [Sign Up Page](Extended-CE%3A-Sign-Up-Page)
 - [Python Script Runner](Extended-CE%3A-Python-Runner)
 - [Instance Statistics](Extended-CE%3A-Statistics)
+- [Project Inspection](Extended-CE%3A-Project-Inspection)
 - [Environment Variables](Extended-CE%3A-Environment-Variables)
 - [Useful Links](Extended-CE%3A-Useful-Links)
