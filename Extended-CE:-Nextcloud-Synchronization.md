@@ -19,6 +19,8 @@ Optional settings:
     * display names for the servers, in the same order as their URLs. A server without a custom name is displayed by its URL.
 - `NEXTCLOUD_SYNC_INTERVAL_SECONDS`
    * periodic synchronization interval, in seconds (default: `300`).
+- `NEXTCLOUD_SYNC_WORKER_CONCURRENCY`
+   * maximum number of synchronization jobs processed simultaneously (default: 4, allowed range: 1–32).
 
 ### Token encryption
 
