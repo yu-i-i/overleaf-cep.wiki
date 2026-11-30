@@ -9,13 +9,13 @@ To enable it in CE+, define the following environment variables:
 
 ```bash
 ENABLE_PANDOC_CONVERSIONS=true
-PANDOC_IMAGE=pandoc-ol:3.10.0.0
+PANDOC_IMAGE=pandoc-ol:3.14.0.0
 ```
 
 The second variable specifies the Docker image used for file conversion. Unfortunately, the official Pandoc image from Docker Hub cannot be used directly. Overleaf requires the image to include the `zip` package and to have an empty entrypoint. You therefore need to build a compatible image yourself using the following (or a similar) `Dockerfile`:
 
 ```Dockerfile
-FROM pandoc/core:3.10.0.0-ubuntu
+FROM pandoc/core:3.14.0.0-ubuntu
 
 ENTRYPOINT []
 
@@ -27,13 +27,13 @@ RUN apt update \
 Build the image with:
 
 ```bash
-docker build -t pandoc-ol:3.10.0.0 .
+docker build -t pandoc-ol:3.14.0.0 .
 ```
 
 Alternatively, you can download a prebuilt image from Docker Hub:
 
 ```bash
-docker pull overleafcep/pandoc-ol:3.10.0.0
+docker pull overleafcep/pandoc-ol:3.14.0.0
 ```
 
 You can also install `pandoc` and `zip` into any Docker image that you use for LaTeX compilation and use that image for Pandoc conversion.

@@ -11,6 +11,21 @@ the [Overleaf Wiki Page](https://github.com/overleaf/overleaf/wiki).
 
 ## Overleaf CE+ Release Notes
 
+<h3><code>v6.3.4-ext-v5.2</code></h3>
+
+- Based on upstream release v6.3.4
+- Added a visual BibTeX editor
+- Added [GitLab and Gitea/Forgejo synchronization](Extended-CE%3A-Git-Synchronization)
+- Added [Nextcloud synchronization](Extended-CE%3A-Nextcloud-Synchronization) with project import and automatic two-way synchronization
+- Added [Project inspection](Extended-CE%3A-Project-Inspection) for static analysis of LaTeX projects
+- Added [Instance statistics](Extended-CE%3A-Statistics) for monitoring instance usage and activity
+- Added a [REST API for project review comments](Extended-CE%3A-Comments-API)
+- Added branch selection for Git integrations
+- Added collection selection to the Zotero integration
+- Added new symbols and handwritten symbol recognition to the Symbol Palette
+- Improved the Reference Picker user interface
+- Various bug fixes
+
 <h3><code>v6.3.0-ext-v5.1</code></h3>
 
 - Based on upstream release v6.3.0

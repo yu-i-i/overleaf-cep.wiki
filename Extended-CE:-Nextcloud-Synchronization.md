@@ -1,17 +1,19 @@
-# Extended CE: Nextcloud Synchronization
+## Nextcloud Synchronization
 
-Overleaf CE+ supports importing projects from **Nextcloud** and synchronizing project files with Nextcloud in both directions. Unlike [[Extended CE: Git Synchronization]], synchronization is automatic once enabled for a project; you can also request **Sync now**.
+Overleaf CE+ supports importing projects from **Nextcloud** and synchronizing project files with Nextcloud in both directions.
+Unlike [Git Synchronization](Extended-CE%3A-Git-Synchronization), synchronization is automatic once enabled for a project; you can also request **Sync now**.
 
 ## Administrator setup
 
 Enable Nextcloud synchronization and list the Nextcloud installations users may connect to:
 
-```dotenv
+```bash
 NEXTCLOUD_SYNC_ENABLED=true
-NEXTCLOUD_SYNC_SERVERS=https://cloud.example.org,https://cloud.university.de
+NEXTCLOUD_SYNC_SERVERS=https://cloud.example.org, https://cloud.university.de
 ```
 
-The current implementation requires HTTPS for Nextcloud server URLs; `http://` URLs are rejected. Include the installation subpath if applicable, for example `https://example.org/nextcloud`. Users can choose a server when more than one is configured.
+The current implementation requires HTTPS for Nextcloud server URLs; HTTP URLs are rejected.
+Include the installation subpath if applicable, for example `https://example.org/nextcloud`. Users can choose a server when more than one is configured.
 
 Optional settings:
 
@@ -20,7 +22,7 @@ Optional settings:
 - `NEXTCLOUD_SYNC_INTERVAL_SECONDS`
    * periodic synchronization interval, in seconds (default: `300`).
 - `NEXTCLOUD_SYNC_WORKER_CONCURRENCY`
-   * maximum number of synchronization jobs processed simultaneously (default: 4, allowed range: 1–32).
+   * maximum number of synchronization jobs processed simultaneously (default: `4`, allowed range: `1-32`).
 
 ### Token encryption
 
@@ -65,19 +67,19 @@ The default key file may also be used by the Git and Zotero integrations.
 
 ## Connecting your account
 
-Open **Account Settings → Project synchronisation → Nextcloud**, select a server if necessary, and choose **Link**. Approve access in the Nextcloud authorization window. You can also start the connection from a project's **Integrations → Nextcloud** panel.
+Open **Account Settings -> Project synchronisation -> Nextcloud**, select a server if necessary, and choose **Link**. Approve access in the Nextcloud authorization window. You can also start the connection from a project's **Integrations -> Nextcloud** panel.
 
 Nextcloud supplies an app password automatically; there is no need to register an OAuth application or create an app password manually. Linking an account does **not** enable synchronization for all projects.
 
 ## Importing a project from Nextcloud
 
-From the project list, select **New Project → Import from Nextcloud**. Choose a folder or a zip file. Overleaf creates a new project named after the folder or zip, adding a suffix such as `(1)` if needed.
+From the project list, select **New Project -> Import from Nextcloud**. Choose a folder or a zip file. Overleaf creates a new project named after the folder or zip, adding a suffix such as `(1)` if needed.
 
 Importing does not establish ongoing synchronization. You can enable it afterwards, if desired.
 
 ## Synchronizing a project
 
-Open the project and select **Integrations → Nextcloud**, then enable **Sync this project with my Nextcloud account**.
+Open the project and select **Integrations -> Nextcloud**, then enable **Sync this project with my Nextcloud account**.
 
 Files are synchronized with the Nextcloud folder **`Overleaf/<project name>`**. For example, an Overleaf project called `Paper` uses `Overleaf/Paper`. Renaming the Overleaf project also attempts to rename its Nextcloud folder.
 
@@ -110,7 +112,7 @@ If Overleaf detects an existing association, rename the Overleaf project to use 
 
 ## Conflicts and recovery
 
-When a file has changed on both sides, **Integrations → Nextcloud** shows the affected files. For each one, choose **Keep Overleaf version**, **Keep Nextcloud version**, or **Decide later**, then apply your choices. Keeping one version may overwrite or delete the other. Files without conflicts can continue synchronizing.
+When a file has changed on both sides, **Integrations -> Nextcloud** shows the affected files. For each one, choose **Keep Overleaf version**, **Keep Nextcloud version**, or **Decide later**, then apply your choices. Keeping one version may overwrite or delete the other. Files without conflicts can continue synchronizing.
 
 If synchronization was interrupted, examine the affected files in both systems and select **Resume after review**. If the project folder is missing, the panel can offer **Export to a new folder**; restoring the original folder may also resolve the problem. For folder-name collisions, use the choices offered in the integration panel.
 
@@ -122,8 +124,12 @@ Unlinking the Nextcloud account in Account Settings is different: Overleaf retai
 
 ## Limitations
 
-Synchronization transfers project files, not Overleaf comments or revision history. Empty subfolders may not appear in the other system until they contain files.
+Synchronization transfers project files, not Overleaf comments or revision history.
+Empty subfolders may not appear in the other system until they contain files.
+
+Synchronization uses periodic checks rather than Nextcloud webhooks because webhooks require additional configuration and administrator privileges on each Nextcloud server,
+and their delivery may be delayed or unreliable.
 
 File-size limits, permissions and unsupported or conflicting names can also prevent transfers.
 
-See also: [CE+ Git Synchronization](Extended-CE%3A-Git-Synchronization) · [Nextcloud Files documentation](https://docs.nextcloud.com/server/latest/user_manual/en/files/index.html).
+See also: [CE+ Git Synchronization](Extended-CE%3A-Git-Synchronization) | [Nextcloud Files documentation](https://docs.nextcloud.com/server/latest/user_manual/en/files/index.html).

@@ -1,4 +1,4 @@
-# Extended CE: Git Synchronization
+## Git Synchronization
 
 The Git synchronization feature allows you to link your Overleaf project to a **GitHub, GitLab, Gitea / Forgejo** repository, which acts as the remote repository for your project and provides a way to synchronize changes between the two. For details, refer to the [Overleaf GitHub synchronization documentation](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization). Synchronization with GitLab, Gitea / Forgejo works almost identically to GitHub synchronization.
 
